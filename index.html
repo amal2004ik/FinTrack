@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinTrack | Personal Finance Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>FinTrack</h1>
+        <p>Your Money. Your Control.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Financial Summary -->
+
+        <section class="summary">
+
+            <div class="card">
+                <h3>Total Income</h3>
+                <h2 id="income">₹0.00</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Expenses</h3>
+                <h2 id="expense">₹0.00</h2>
+            </div>
+
+            <div class="card">
+                <h3>Available Balance</h3>
+                <h2 id="balance">₹0.00</h2>
+            </div>
+
+            <div class="card">
+                <h3>Savings Rate</h3>
+                <h2 id="savings">0%</h2>
+            </div>
+
+        </section>
+
+        <!-- Add Transaction -->
+
+        <section class="transaction-section">
+
+            <h2>Add Transaction</h2>
+
+            <form id="transaction-form">
+
+                <label for="description">Description</label>
+                <input type="text" id="description"
+                       placeholder="Enter description" required>
+
+                <label for="amount">Amount (₹)</label>
+                <input type="number" id="amount"
+                       placeholder="Enter amount"
+                       min="0.01" step="0.01" required>
+
+                <label for="type">Transaction Type</label>
+                <select id="type">
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                </select>
+
+                <label for="category">Category</label>
+                <select id="category">
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Education">Education</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Health">Health</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Allowance">Allowance</option>
+                    <option value="Others">Others</option>
+                </select>
+
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+
+                <button type="submit">
+                    + Add Transaction
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Budget Management -->
+
+        <section class="budget-section">
+
+            <h2>Monthly Budget</h2>
+
+            <label for="budget">Budget Amount (₹)</label>
+            <input type="number" id="budget"
+                   placeholder="Set monthly budget" min="1">
+
+            <button id="set-budget">Set Budget</button>
+
+            <p id="budget-status">No budget set</p>
+
+            <div class="progress-bar">
+                <div id="budget-progress"></div>
+            </div>
+
+        </section>
+
+        <!-- Expense Chart -->
+
+        <section class="chart-section">
+
+            <h2>Expense Breakdown</h2>
+
+            <canvas id="expense-chart"></canvas>
+
+        </section>
+
+        <!-- Transaction History -->
+
+        <section class="history-section">
+
+            <h2>Transaction History</h2>
+
+            <input type="search" id="search"
+                   placeholder="Search transactions..."
+                   aria-label="Search transactions">
+
+            <button id="export-csv">Download CSV</button>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transaction-list">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>FinTrack | Developed by Amalkrishna A M</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
